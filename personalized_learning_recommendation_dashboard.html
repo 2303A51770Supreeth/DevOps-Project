@@ -1,0 +1,470 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Fraunces:wght@700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#060b14;--surface:#0d1520;--surface2:#111d2e;--border:#1a2d42;--accent:#00d4aa;--accent2:#ff6b35;--accent3:#7c9eff;--accent4:#f5c842;--text:#e8f0fe;--muted:#5a7a99;--card:#0a1828}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:420px;text-align:center}
+.login-logo{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--text);margin-bottom:.2rem}
+.login-logo span{color:var(--accent)}
+.login-sub{color:var(--muted);font-size:.85rem;margin-bottom:2rem}
+.field{text-align:left;margin-bottom:1.1rem}
+.field label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
+.field input{width:100%;padding:.72rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:.2s}
+.field input:focus{border-color:var(--accent)}
+.login-btn{width:100%;padding:.85rem;background:var(--accent);color:#060b14;border:none;border-radius:12px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;letter-spacing:.01em}
+.login-btn:hover{background:#00bfa0}
+.login-icon{width:56px;height:56px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1.5rem}
+
+#app{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1.5rem 1rem;flex-shrink:0}
+.logo{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--text);margin-bottom:2rem;padding:.4rem .6rem}
+.logo span{color:var(--accent)}
+.nav-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:.4rem .6rem;margin-bottom:.2rem;margin-top:.8rem}
+.nav-label:first-of-type{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:.62rem .75rem;border-radius:10px;cursor:pointer;font-size:.86rem;color:var(--muted);transition:.15s;margin-bottom:.15rem;user-select:none}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:rgba(0,212,170,.12);color:var(--accent)}
+.nav-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.sidebar-bottom{margin-top:auto}
+.xp-bar-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.7rem .8rem;margin-bottom:.8rem}
+.xp-label{display:flex;justify-content:space-between;font-size:.73rem;color:var(--muted);margin-bottom:.4rem}
+.xp-bar{height:5px;background:var(--border);border-radius:10px;overflow:hidden}
+.xp-fill{height:100%;background:var(--accent);border-radius:10px;width:68%}
+.user-chip{display:flex;align-items:center;gap:10px;padding:.6rem .75rem;border-radius:10px;background:var(--surface2);cursor:pointer}
+.uavatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#060b14;flex-shrink:0}
+.uname{font-size:.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urole{font-size:.7rem;color:var(--muted)}
+.logout-btn{font-size:13px;cursor:pointer;color:var(--muted);background:none;border:none;transition:.15s;flex-shrink:0}
+.logout-btn:hover{color:var(--accent2)}
+
+.main{flex:1;padding:2rem;overflow-y:auto;min-width:0}
+.page{display:none}
+.page.active{display:block}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem}
+.topbar h2{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700}
+.topbar-sub{font-size:.82rem;color:var(--muted);margin-bottom:3px}
+.notif-btn{position:relative;cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.nbadge{position:absolute;top:-4px;right:-4px;background:var(--accent2);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.6rem;display:flex;align-items:center;justify-content:center}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.3rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1rem;position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.sc1::after{background:var(--accent)}.sc2::after{background:var(--accent3)}.sc3::after{background:var(--accent2)}.sc4::after{background:var(--accent4)}
+.sc-lbl{font-size:.72rem;color:var(--muted);margin-bottom:.35rem}
+.sc-val{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700}
+.sc-sub{font-size:.7rem;color:var(--muted);margin-top:.15rem}
+.sc-ico{position:absolute;top:.9rem;right:.9rem;font-size:1.3rem;opacity:.25}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.three-col{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.ctitle{font-family:'Fraunces',serif;font-size:.92rem;font-weight:700}
+.cact{font-size:.74rem;color:var(--accent);cursor:pointer}
+
+.course-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.9rem;margin-bottom:.7rem;cursor:pointer;transition:.15s}
+.course-card:hover{border-color:var(--accent);background:rgba(0,212,170,.05)}
+.course-card:last-child{margin-bottom:0}
+.cc-top{display:flex;align-items:center;gap:10px;margin-bottom:.5rem}
+.cc-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cc-title{font-size:.84rem;font-weight:500;line-height:1.3}
+.cc-meta{font-size:.72rem;color:var(--muted)}
+.cc-bar{height:4px;background:var(--border);border-radius:10px;overflow:hidden;margin-top:.5rem}
+.cc-fill{height:100%;border-radius:10px}
+.cc-pct{font-size:.7rem;color:var(--muted);margin-top:.3rem}
+
+.rec-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.85rem;margin-bottom:.65rem;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.rec-card:hover{border-color:var(--accent3)}
+.rec-card:last-child{margin-bottom:0}
+.rec-thumb{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rec-info{flex:1;min-width:0}
+.rec-title{font-size:.83rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-meta{font-size:.71rem;color:var(--muted);margin-top:2px}
+.rec-match{font-size:.68rem;padding:2px 7px;border-radius:20px;background:rgba(0,212,170,.15);color:var(--accent);white-space:nowrap}
+
+.skill-row{display:flex;align-items:center;gap:10px;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.skill-row:last-child{border-bottom:none}
+.skill-name{font-size:.82rem;flex:1}
+.skill-bar{flex:2;height:5px;background:var(--border);border-radius:10px;overflow:hidden}
+.skill-fill{height:100%;border-radius:10px}
+.skill-pct{font-size:.72rem;color:var(--muted);min-width:30px;text-align:right}
+
+.activity-item{display:flex;align-items:flex-start;gap:10px;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.act-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.act-info{flex:1}
+.act-text{font-size:.82rem}
+.act-time{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+.all-courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+.ac-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;cursor:pointer;transition:.15s}
+.ac-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ac-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:.8rem}
+.ac-title{font-size:.85rem;font-weight:500;margin-bottom:.3rem;line-height:1.3}
+.ac-meta{font-size:.71rem;color:var(--muted);margin-bottom:.7rem}
+.ac-progress{height:4px;background:var(--border);border-radius:10px;overflow:hidden}
+.ac-fill{height:100%;border-radius:10px}
+.ac-status{font-size:.7rem;margin-top:.4rem}
+
+.path-step{display:flex;gap:14px;margin-bottom:1rem}
+.path-left{display:flex;flex-direction:column;align-items:center;gap:0}
+.path-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.path-line{width:2px;flex:1;background:var(--border);margin:4px 0 0 5px;min-height:24px}
+.path-content{flex:1;padding-bottom:.5rem}
+.path-title{font-size:.85rem;font-weight:500;margin-bottom:2px}
+.path-desc{font-size:.75rem;color:var(--muted)}
+.path-badge{font-size:.68rem;padding:2px 7px;border-radius:20px;display:inline-block;margin-top:4px}
+
+.cert-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:.8rem;display:flex;align-items:center;gap:14px}
+.cert-icon{font-size:1.6rem;flex-shrink:0}
+.cert-info{flex:1}
+.cert-title{font-size:.85rem;font-weight:500}
+.cert-sub{font-size:.73rem;color:var(--muted);margin-top:2px}
+.cert-status{font-size:.72rem;padding:3px 9px;border-radius:20px}
+
+.mentor-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.9rem;display:flex;align-items:center;gap:12px;margin-bottom:.7rem;cursor:pointer;transition:.15s}
+.mentor-card:hover{border-color:var(--accent3)}
+.mentor-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#060b14;flex-shrink:0}
+.mentor-name{font-size:.84rem;font-weight:500}
+.mentor-spec{font-size:.72rem;color:var(--muted);margin-top:1px}
+.mentor-rating{font-size:.72rem;color:var(--accent4);margin-top:2px}
+
+.ai-chat-wrap{display:flex;flex-direction:column;gap:.8rem}
+.ai-msg{display:flex;gap:10px;align-items:flex-start}
+.ai-msg.user{flex-direction:row-reverse}
+.ai-bubble{background:var(--surface2);border:1px solid var(--border);border-radius:12px;border-top-left-radius:4px;padding:.7rem .9rem;font-size:.83rem;max-width:85%;line-height:1.5}
+.ai-msg.user .ai-bubble{background:rgba(0,212,170,.12);border-color:rgba(0,212,170,.25);border-radius:12px;border-top-right-radius:4px}
+.ai-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px}
+.ai-input-row{display:flex;gap:8px;margin-top:.5rem}
+.ai-input-row input{flex:1;padding:.65rem .9rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.85rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none}
+.ai-input-row input:focus{border-color:var(--accent)}
+.ai-send{padding:.65rem 1.1rem;background:var(--accent);border:none;border-radius:10px;color:#060b14;font-weight:700;font-size:.83rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none}
+.slbl{font-size:.85rem}
+.ssub{font-size:.74rem;color:var(--muted)}
+.toggle{width:38px;height:20px;border-radius:10px;background:var(--border);position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{left:20px}
+.settings-section{margin-bottom:1.5rem}
+.ssec-title{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem}
+</style>
+
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-icon">🧠</div>
+    <div class="login-logo">Learn<span>AI</span></div>
+    <div class="login-sub">Your personalized learning companion</div>
+    <div class="field"><label>Email</label><input type="text" value="jordan@learnai.io"/></div>
+    <div class="field"><label>Password</label><input type="password" value="password"/></div>
+    <button class="login-btn" onclick="doLogin()">Enter dashboard →</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="logo">Learn<span>AI</span> ◆</div>
+      <div class="nav-label">Main</div>
+      <div class="nav-item active" data-page="dashboard"><span class="nav-icon">⊞</span> Dashboard</div>
+      <div class="nav-item" data-page="recommendations"><span class="nav-icon">✦</span> Recommendations</div>
+      <div class="nav-item" data-page="my-courses"><span class="nav-icon">▶</span> My Courses</div>
+      <div class="nav-item" data-page="learning-path"><span class="nav-icon">◎</span> Learning Path</div>
+      <div class="nav-label">Grow</div>
+      <div class="nav-item" data-page="skills"><span class="nav-icon">◈</span> Skills & Progress</div>
+      <div class="nav-item" data-page="certificates"><span class="nav-icon">◉</span> Certificates</div>
+      <div class="nav-item" data-page="mentors"><span class="nav-icon">◐</span> Mentors</div>
+      <div class="nav-label">Tools</div>
+      <div class="nav-item" data-page="ai-tutor"><span class="nav-icon">◆</span> AI Tutor</div>
+      <div class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</div>
+      <div class="sidebar-bottom">
+        <div class="xp-bar-wrap">
+          <div class="xp-label"><span>Level 12 · Explorer</span><span>6,840 / 10,000 XP</span></div>
+          <div class="xp-bar"><div class="xp-fill"></div></div>
+        </div>
+        <div class="user-chip">
+          <div class="uavatar">JD</div>
+          <div class="user-info"><div class="uname">Jordan Davis</div><div class="urole">Full-Stack Track</div></div>
+          <button class="logout-btn" onclick="doLogout()">⏏</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <div class="page active" id="page-dashboard">
+        <div class="topbar">
+          <div><div class="topbar-sub">Welcome back, Jordan 👋 — Monday, March 16</div><h2>Dashboard</h2></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="notif-btn"><span>🔔</span><span class="nbadge">4</span></div>
+            <div class="uavatar" style="width:36px;height:36px;font-size:.75rem">JD</div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="scard sc1"><div class="sc-lbl">Courses in progress</div><div class="sc-val">6</div><div class="sc-sub">2 due this week</div><span class="sc-ico">▶</span></div>
+          <div class="scard sc2"><div class="sc-lbl">Skills mastered</div><div class="sc-val">24</div><div class="sc-sub">+3 this month</div><span class="sc-ico">◈</span></div>
+          <div class="scard sc3"><div class="sc-lbl">Learning streak</div><div class="sc-val">21<span style="font-size:.9rem">d</span></div><div class="sc-sub">Personal best!</div><span class="sc-ico">🔥</span></div>
+          <div class="scard sc4"><div class="sc-lbl">Match score</div><div class="sc-val">97<span style="font-size:.9rem">%</span></div><div class="sc-sub">AI relevance</div><span class="sc-ico">✦</span></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Continue learning</span><span class="cact" onclick="navigate('my-courses')">All courses</span></div>
+            <div class="course-card">
+              <div class="cc-top"><div class="cc-icon" style="background:rgba(0,212,170,.12)">⚛</div><div><div class="cc-title">React 18 — Advanced Patterns</div><div class="cc-meta">Frontend · 4h 20m left</div></div></div>
+              <div class="cc-bar"><div class="cc-fill" style="width:72%;background:var(--accent)"></div></div>
+              <div class="cc-pct">72% complete</div>
+            </div>
+            <div class="course-card">
+              <div class="cc-top"><div class="cc-icon" style="background:rgba(124,158,255,.12)">🐍</div><div><div class="cc-title">Python for Data Science</div><div class="cc-meta">Data · 9h 10m left</div></div></div>
+              <div class="cc-bar"><div class="cc-fill" style="width:45%;background:var(--accent3)"></div></div>
+              <div class="cc-pct">45% complete</div>
+            </div>
+            <div class="course-card">
+              <div class="cc-top"><div class="cc-icon" style="background:rgba(255,107,53,.12)">🗄</div><div><div class="cc-title">PostgreSQL Mastery</div><div class="cc-meta">Database · 6h left</div></div></div>
+              <div class="cc-bar"><div class="cc-fill" style="width:31%;background:var(--accent2)"></div></div>
+              <div class="cc-pct">31% complete</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">AI recommendations</span><span class="cact" onclick="navigate('recommendations')">See all</span></div>
+            <div class="rec-card">
+              <div class="rec-thumb" style="background:rgba(245,200,66,.1)">☁</div>
+              <div class="rec-info"><div class="rec-title">AWS Cloud Practitioner</div><div class="rec-meta">Cloud · 12 hrs · Beginner</div></div>
+              <span class="rec-match">98% match</span>
+            </div>
+            <div class="rec-card">
+              <div class="rec-thumb" style="background:rgba(0,212,170,.1)">🔷</div>
+              <div class="rec-info"><div class="rec-title">TypeScript Deep Dive</div><div class="rec-meta">Language · 8 hrs · Intermediate</div></div>
+              <span class="rec-match">95% match</span>
+            </div>
+            <div class="rec-card">
+              <div class="rec-thumb" style="background:rgba(124,158,255,.1)">🤖</div>
+              <div class="rec-info"><div class="rec-title">LLM Engineering Basics</div><div class="rec-meta">AI · 10 hrs · Intermediate</div></div>
+              <span class="rec-match">92% match</span>
+            </div>
+          </div>
+        </div>
+        <div class="three-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Recent activity</span></div>
+            <div class="activity-item"><div class="act-dot" style="background:var(--accent)"></div><div class="act-info"><div class="act-text">Completed: React Hooks deep dive (Module 7)</div><div class="act-time">2 hours ago</div></div></div>
+            <div class="activity-item"><div class="act-dot" style="background:var(--accent3)"></div><div class="act-info"><div class="act-text">Quiz passed: Python Pandas — 92%</div><div class="act-time">Yesterday</div></div></div>
+            <div class="activity-item"><div class="act-dot" style="background:var(--accent4)"></div><div class="act-info"><div class="act-text">Earned badge: Consistent Learner 🏅</div><div class="act-time">2 days ago</div></div></div>
+            <div class="activity-item"><div class="act-dot" style="background:var(--accent2)"></div><div class="act-info"><div class="act-text">Started: PostgreSQL Mastery</div><div class="act-time">3 days ago</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Top skills</span></div>
+            <div class="skill-row"><span class="skill-name">JavaScript</span><div class="skill-bar"><div class="skill-fill" style="width:88%;background:var(--accent)"></div></div><span class="skill-pct">88%</span></div>
+            <div class="skill-row"><span class="skill-name">React</span><div class="skill-bar"><div class="skill-fill" style="width:72%;background:var(--accent3)"></div></div><span class="skill-pct">72%</span></div>
+            <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-fill" style="width:55%;background:var(--accent4)"></div></div><span class="skill-pct">55%</span></div>
+            <div class="skill-row"><span class="skill-name">SQL</span><div class="skill-bar"><div class="skill-fill" style="width:40%;background:var(--accent2)"></div></div><span class="skill-pct">40%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-recommendations">
+        <div class="topbar"><div><div class="topbar-sub">Tailored just for you</div><h2>AI Recommendations</h2></div><div style="font-size:.78rem;color:var(--accent);background:rgba(0,212,170,.1);padding:.4rem .9rem;border-radius:8px;border:1px solid rgba(0,212,170,.2)">Updated 2 min ago</div></div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="card-hd"><span class="ctitle">Why these? — AI insight</span></div>
+          <div style="font-size:.84rem;color:var(--muted);line-height:1.6;padding:.2rem 0">Based on your <span style="color:var(--accent)">React + Python</span> progress, career goal <span style="color:var(--accent3)">"Full-Stack Engineer"</span>, and 21-day streak, our model identified these as your highest-impact next steps. Courses are ranked by skill gap coverage, job market demand, and your learning pace.</div>
+        </div>
+        <div class="all-courses-grid">
+          <div class="ac-card"><div class="ac-icon" style="background:rgba(245,200,66,.12)">☁</div><div class="ac-title">AWS Cloud Practitioner</div><div class="ac-meta">Cloud · 12 hrs · 4.9 ★ · 24k learners</div><div style="font-size:.7rem;color:var(--accent);margin-bottom:.5rem">98% match for you</div><div class="ac-progress"><div class="ac-fill" style="width:0%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--muted)">Not started</div></div>
+          <div class="ac-card"><div class="ac-icon" style="background:rgba(0,212,170,.12)">🔷</div><div class="ac-title">TypeScript Deep Dive</div><div class="ac-meta">Language · 8 hrs · 4.8 ★ · 18k learners</div><div style="font-size:.7rem;color:var(--accent);margin-bottom:.5rem">95% match for you</div><div class="ac-progress"><div class="ac-fill" style="width:0%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--muted)">Not started</div></div>
+          <div class="ac-card"><div class="ac-icon" style="background:rgba(124,158,255,.12)">🤖</div><div class="ac-title">LLM Engineering Basics</div><div class="ac-meta">AI · 10 hrs · 4.9 ★ · 31k learners</div><div style="font-size:.7rem;color:var(--accent);margin-bottom:.5rem">92% match for you</div><div class="ac-progress"><div class="ac-fill" style="width:0%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--muted)">Not started</div></div>
+          <div class="ac-card"><div class="ac-icon" style="background:rgba(255,107,53,.12)">🔗</div><div class="ac-title">Node.js Microservices</div><div class="ac-meta">Backend · 15 hrs · 4.7 ★ · 12k learners</div><div style="font-size:.7rem;color:var(--accent);margin-bottom:.5rem">89% match for you</div><div class="ac-progress"><div class="ac-fill" style="width:0%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--muted)">Not started</div></div>
+          <div class="ac-card"><div class="ac-icon" style="background:rgba(0,212,170,.08)">📊</div><div class="ac-title">Data Visualization (D3.js)</div><div class="ac-meta">Data · 9 hrs · 4.6 ★ · 9k learners</div><div style="font-size:.7rem;color:var(--accent);margin-bottom:.5rem">86% match for you</div><div class="ac-progress"><div class="ac-fill" style="width:0%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--muted)">Not started</div></div>
+          <div class="ac-card"><div class="ac-icon" style="background:rgba(124,158,255,.08)">🔐</div><div class="ac-title">Web Security Essentials</div><div class="ac-meta">Security · 7 hrs · 4.8 ★ · 16k learners</div><div style="font-size:.7rem;color:var(--accent);margin-bottom:.5rem">83% match for you</div><div class="ac-progress"><div class="ac-fill" style="width:0%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--muted)">Not started</div></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-my-courses">
+        <div class="topbar"><div><div class="topbar-sub">Your enrolled courses</div><h2>My Courses</h2></div><span class="cact" style="font-size:.82rem;padding:.45rem 1rem;border:1px solid var(--accent);border-radius:8px;cursor:pointer">+ Enroll new</span></div>
+        <div style="margin-bottom:1rem">
+          <div class="card-hd" style="margin-bottom:.8rem"><span class="ctitle">In progress (6)</span></div>
+          <div class="all-courses-grid">
+            <div class="ac-card"><div class="ac-icon" style="background:rgba(0,212,170,.12)">⚛</div><div class="ac-title">React 18 — Advanced Patterns</div><div class="ac-meta">Frontend · 4h 20m left</div><div class="ac-progress"><div class="ac-fill" style="width:72%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--accent)">72% done</div></div>
+            <div class="ac-card"><div class="ac-icon" style="background:rgba(124,158,255,.12)">🐍</div><div class="ac-title">Python for Data Science</div><div class="ac-meta">Data · 9h 10m left</div><div class="ac-progress"><div class="ac-fill" style="width:45%;background:var(--accent3)"></div></div><div class="ac-status" style="color:var(--accent3)">45% done</div></div>
+            <div class="ac-card"><div class="ac-icon" style="background:rgba(255,107,53,.12)">🗄</div><div class="ac-title">PostgreSQL Mastery</div><div class="ac-meta">Database · 6h left</div><div class="ac-progress"><div class="ac-fill" style="width:31%;background:var(--accent2)"></div></div><div class="ac-status" style="color:var(--accent2)">31% done</div></div>
+            <div class="ac-card"><div class="ac-icon" style="background:rgba(245,200,66,.12)">📦</div><div class="ac-title">Docker & Containers</div><div class="ac-meta">DevOps · 3h left</div><div class="ac-progress"><div class="ac-fill" style="width:80%;background:var(--accent4)"></div></div><div class="ac-status" style="color:var(--accent4)">80% done</div></div>
+            <div class="ac-card"><div class="ac-icon" style="background:rgba(0,212,170,.08)">🌐</div><div class="ac-title">REST API Design</div><div class="ac-meta">Backend · 5h left</div><div class="ac-progress"><div class="ac-fill" style="width:60%;background:var(--accent)"></div></div><div class="ac-status" style="color:var(--accent)">60% done</div></div>
+            <div class="ac-card"><div class="ac-icon" style="background:rgba(124,158,255,.08)">🧪</div><div class="ac-title">Testing with Jest</div><div class="ac-meta">QA · 2h left</div><div class="ac-progress"><div class="ac-fill" style="width:88%;background:var(--accent3)"></div></div><div class="ac-status" style="color:var(--accent3)">88% done</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="ctitle">Completed (4)</span></div>
+          <div class="activity-item"><span style="font-size:1rem">✅</span><div class="act-info"><div class="act-text">JavaScript Fundamentals</div><div class="act-time">Completed Feb 20 · Certificate earned</div></div></div>
+          <div class="activity-item"><span style="font-size:1rem">✅</span><div class="act-info"><div class="act-text">HTML & CSS Bootcamp</div><div class="act-time">Completed Jan 30 · Certificate earned</div></div></div>
+          <div class="activity-item"><span style="font-size:1rem">✅</span><div class="act-info"><div class="act-text">Git & Version Control</div><div class="act-time">Completed Jan 12</div></div></div>
+          <div class="activity-item"><span style="font-size:1rem">✅</span><div class="act-info"><div class="act-text">Command Line Essentials</div><div class="act-time">Completed Dec 28</div></div></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-learning-path">
+        <div class="topbar"><div><div class="topbar-sub">Your AI-generated roadmap</div><h2>Learning Path</h2></div><div style="font-size:.78rem;color:var(--accent3);background:rgba(124,158,255,.1);padding:.4rem .9rem;border-radius:8px;border:1px solid rgba(124,158,255,.2)">Full-Stack Engineer Track</div></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Roadmap progress</span><span class="cact">Edit goal</span></div>
+            <div class="path-step">
+              <div class="path-left"><div class="path-dot" style="background:var(--accent)"></div><div class="path-line"></div></div>
+              <div class="path-content"><div class="path-title">Foundation (Completed ✓)</div><div class="path-desc">HTML, CSS, JS, Git, CLI</div><span class="path-badge" style="background:rgba(0,212,170,.15);color:var(--accent)">Done</span></div>
+            </div>
+            <div class="path-step">
+              <div class="path-left"><div class="path-dot" style="background:var(--accent)"></div><div class="path-line"></div></div>
+              <div class="path-content"><div class="path-title">Frontend (In progress)</div><div class="path-desc">React 18, TypeScript, Testing</div><span class="path-badge" style="background:rgba(0,212,170,.12);color:var(--accent)">72% done</span></div>
+            </div>
+            <div class="path-step">
+              <div class="path-left"><div class="path-dot" style="background:var(--accent3)"></div><div class="path-line"></div></div>
+              <div class="path-content"><div class="path-title">Backend (Upcoming)</div><div class="path-desc">Node.js, REST APIs, PostgreSQL</div><span class="path-badge" style="background:rgba(124,158,255,.12);color:var(--accent3)">Starting soon</span></div>
+            </div>
+            <div class="path-step">
+              <div class="path-left"><div class="path-dot" style="background:var(--border)"></div><div class="path-line"></div></div>
+              <div class="path-content"><div class="path-title">DevOps & Cloud</div><div class="path-desc">Docker, AWS, CI/CD</div><span class="path-badge" style="background:var(--surface2);color:var(--muted)">Locked</span></div>
+            </div>
+            <div class="path-step">
+              <div class="path-left"><div class="path-dot" style="background:var(--border)"></div></div>
+              <div class="path-content"><div class="path-title">Capstone Project</div><div class="path-desc">Full-stack SaaS app from scratch</div><span class="path-badge" style="background:var(--surface2);color:var(--muted)">Locked</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Estimated completion</span></div>
+            <div style="text-align:center;padding:1rem 0">
+              <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;color:var(--accent)">Aug 2026</div>
+              <div style="font-size:.78rem;color:var(--muted);margin-top:.3rem">at current pace</div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:.9rem;margin-top:.5rem">
+              <div class="skill-row"><span class="skill-name">Overall path</span><div class="skill-bar"><div class="skill-fill" style="width:38%;background:var(--accent)"></div></div><span class="skill-pct">38%</span></div>
+              <div class="skill-row"><span class="skill-name">Modules done</span><div class="skill-bar"><div class="skill-fill" style="width:50%;background:var(--accent3)"></div></div><span class="skill-pct">24/48</span></div>
+              <div class="skill-row"><span class="skill-name">Projects done</span><div class="skill-bar"><div class="skill-fill" style="width:33%;background:var(--accent4)"></div></div><span class="skill-pct">2/6</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-skills">
+        <div class="topbar"><div><div class="topbar-sub">Your competency map</div><h2>Skills & Progress</h2></div></div>
+        <div class="stats-row">
+          <div class="scard sc1"><div class="sc-lbl">Total skills</div><div class="sc-val">38</div><div class="sc-sub">Tracked by AI</div></div>
+          <div class="scard sc2"><div class="sc-lbl">Mastered</div><div class="sc-val">24</div><div class="sc-sub">63% mastery rate</div></div>
+          <div class="scard sc3"><div class="sc-lbl">In progress</div><div class="sc-val">10</div><div class="sc-sub">Active right now</div></div>
+          <div class="scard sc4"><div class="sc-lbl">XP this month</div><div class="sc-val">2.1k</div><div class="sc-sub">+400 vs last</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Frontend skills</span></div>
+            <div class="skill-row"><span class="skill-name">JavaScript (ES2024)</span><div class="skill-bar"><div class="skill-fill" style="width:88%;background:var(--accent)"></div></div><span class="skill-pct">88%</span></div>
+            <div class="skill-row"><span class="skill-name">React / Hooks</span><div class="skill-bar"><div class="skill-fill" style="width:72%;background:var(--accent)"></div></div><span class="skill-pct">72%</span></div>
+            <div class="skill-row"><span class="skill-name">CSS / Tailwind</span><div class="skill-bar"><div class="skill-fill" style="width:90%;background:var(--accent)"></div></div><span class="skill-pct">90%</span></div>
+            <div class="skill-row"><span class="skill-name">TypeScript</span><div class="skill-bar"><div class="skill-fill" style="width:30%;background:var(--accent3)"></div></div><span class="skill-pct">30%</span></div>
+            <div class="skill-row"><span class="skill-name">Next.js</span><div class="skill-bar"><div class="skill-fill" style="width:45%;background:var(--accent3)"></div></div><span class="skill-pct">45%</span></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Backend & Data</span></div>
+            <div class="skill-row"><span class="skill-name">Node.js</span><div class="skill-bar"><div class="skill-fill" style="width:60%;background:var(--accent2)"></div></div><span class="skill-pct">60%</span></div>
+            <div class="skill-row"><span class="skill-name">PostgreSQL</span><div class="skill-bar"><div class="skill-fill" style="width:31%;background:var(--accent2)"></div></div><span class="skill-pct">31%</span></div>
+            <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-fill" style="width:55%;background:var(--accent4)"></div></div><span class="skill-pct">55%</span></div>
+            <div class="skill-row"><span class="skill-name">REST APIs</span><div class="skill-bar"><div class="skill-fill" style="width:65%;background:var(--accent4)"></div></div><span class="skill-pct">65%</span></div>
+            <div class="skill-row"><span class="skill-name">Docker</span><div class="skill-bar"><div class="skill-fill" style="width:40%;background:var(--accent3)"></div></div><span class="skill-pct">40%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-certificates">
+        <div class="topbar"><div><div class="topbar-sub">Your achievements</div><h2>Certificates</h2></div></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Earned (2)</span></div>
+            <div class="cert-card"><span class="cert-icon">🎖</span><div class="cert-info"><div class="cert-title">JavaScript Fundamentals</div><div class="cert-sub">Issued Feb 20, 2026 · LearnAI Verified</div></div><span class="cert-status" style="background:rgba(0,212,170,.15);color:var(--accent)">Earned</span></div>
+            <div class="cert-card"><span class="cert-icon">🎖</span><div class="cert-info"><div class="cert-title">HTML & CSS Bootcamp</div><div class="cert-sub">Issued Jan 30, 2026 · LearnAI Verified</div></div><span class="cert-status" style="background:rgba(0,212,170,.15);color:var(--accent)">Earned</span></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">In progress</span></div>
+            <div class="cert-card"><span class="cert-icon">🏆</span><div class="cert-info"><div class="cert-title">Full-Stack React Developer</div><div class="cert-sub">72% complete · Est. Apr 2026</div><div style="margin-top:.4rem"><div style="height:4px;background:var(--border);border-radius:10px;overflow:hidden"><div style="width:72%;height:100%;background:var(--accent3);border-radius:10px"></div></div></div></div></div>
+            <div class="cert-card"><span class="cert-icon">🏅</span><div class="cert-info"><div class="cert-title">Python Data Science</div><div class="cert-sub">45% complete · Est. Jun 2026</div><div style="margin-top:.4rem"><div style="height:4px;background:var(--border);border-radius:10px;overflow:hidden"><div style="width:45%;height:100%;background:var(--accent4);border-radius:10px"></div></div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-mentors">
+        <div class="topbar"><div><div class="topbar-sub">AI-matched for your goals</div><h2>Mentors</h2></div></div>
+        <div class="card" style="margin-bottom:1rem"><div class="card-hd"><span class="ctitle">Recommended for you</span><span class="cact">Browse all</span></div>
+          <div class="mentor-card"><div class="mentor-avatar" style="background:linear-gradient(135deg,var(--accent),var(--accent3))">SR</div><div class="mentor-info"><div class="mentor-name">Sofia Reyes</div><div class="mentor-spec">Senior Full-Stack Engineer · Google</div><div class="mentor-rating">★★★★★ 4.9 · 320 sessions</div></div><span class="rec-match" style="flex-shrink:0">96% match</span></div>
+          <div class="mentor-card"><div class="mentor-avatar" style="background:linear-gradient(135deg,var(--accent2),var(--accent4))">KL</div><div class="mentor-info"><div class="mentor-name">Kevin Liu</div><div class="mentor-spec">ML Engineer · OpenAI</div><div class="mentor-rating">★★★★★ 4.8 · 180 sessions</div></div><span class="rec-match" style="flex-shrink:0">93% match</span></div>
+          <div class="mentor-card"><div class="mentor-avatar" style="background:linear-gradient(135deg,var(--accent3),var(--accent))">AM</div><div class="mentor-info"><div class="mentor-name">Aisha Malik</div><div class="mentor-spec">DevOps Lead · Stripe</div><div class="mentor-rating">★★★★☆ 4.7 · 95 sessions</div></div><span class="rec-match" style="flex-shrink:0">88% match</span></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-ai-tutor">
+        <div class="topbar"><div><div class="topbar-sub">Ask anything — always available</div><h2>AI Tutor</h2></div></div>
+        <div class="card" style="max-width:640px">
+          <div class="card-hd"><span class="ctitle">Chat with your tutor</span><span style="font-size:.72rem;padding:2px 8px;border-radius:20px;background:rgba(0,212,170,.12);color:var(--accent)">● Online</span></div>
+          <div class="ai-chat-wrap" id="chat-messages">
+            <div class="ai-msg"><div class="ai-avatar" style="background:rgba(0,212,170,.15)">🤖</div><div class="ai-bubble">Hi Jordan! I'm your AI tutor. I can help you with your current courses — React 18, Python, PostgreSQL, or anything else. What would you like to explore today?</div></div>
+            <div class="ai-msg user"><div class="ai-avatar" style="background:rgba(124,158,255,.15)">JD</div><div class="ai-bubble">Can you explain React useCallback hook?</div></div>
+            <div class="ai-msg"><div class="ai-avatar" style="background:rgba(0,212,170,.15)">🤖</div><div class="ai-bubble"><strong>useCallback</strong> memoizes a function so it only re-creates when its dependencies change. Use it when passing callbacks to child components to prevent unnecessary re-renders.<br><br>Example: <code style="background:rgba(0,212,170,.1);padding:2px 5px;border-radius:4px;font-size:.8rem">const fn = useCallback(() => doThing(id), [id])</code></div></div>
+          </div>
+          <div class="ai-input-row" style="margin-top:1rem">
+            <input type="text" id="chat-input" placeholder="Ask about your courses..." onkeydown="if(event.key==='Enter')sendChat()"/>
+            <button class="ai-send" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-settings">
+        <div class="topbar"><div><div class="topbar-sub">Your preferences</div><h2>Settings</h2></div></div>
+        <div class="card" style="max-width:600px">
+          <div class="settings-section"><div class="ssec-title">Profile</div>
+            <div class="setting-row"><div><div class="slbl">Name</div><div class="ssub">Jordan Davis</div></div><span class="cact">Edit</span></div>
+            <div class="setting-row"><div><div class="slbl">Learning goal</div><div class="ssub">Full-Stack Engineer</div></div><span class="cact">Edit</span></div>
+            <div class="setting-row"><div><div class="slbl">Daily goal</div><div class="ssub">1.5 hours / day</div></div><span class="cact">Edit</span></div>
+          </div>
+          <div class="settings-section"><div class="ssec-title">AI Recommendations</div>
+            <div class="setting-row"><div><div class="slbl">Personalized suggestions</div><div class="ssub">AI analyzes your progress</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Job market alignment</div><div class="ssub">Boost in-demand skills</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Difficulty auto-adjust</div><div class="ssub">Adapt pace to your level</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="settings-section"><div class="ssec-title">Notifications</div>
+            <div class="setting-row"><div><div class="slbl">Daily reminders</div><div class="ssub">8:00 PM every day</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">New recommendations</div><div class="ssub">When AI finds top matches</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Streak alerts</div><div class="ssub">Don't break the streak!</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="settings-section"><div class="ssec-title">Account</div>
+            <div class="setting-row"><div><div class="slbl" style="color:var(--accent2)">Sign out</div></div><button style="padding:.35rem .9rem;font-size:.8rem;border:1px solid var(--accent2);border-radius:8px;color:var(--accent2);background:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif" onclick="doLogout()">Logout</button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function doLogin(){document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block'}
+function doLogout(){document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex'}
+function navigate(p){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===p));
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  const t=document.getElementById('page-'+p);if(t)t.classList.add('active');
+}
+document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>navigate(n.dataset.page)));
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim();if(!msg)return;
+  const wrap=document.getElementById('chat-messages');
+  const userDiv=document.createElement('div');userDiv.className='ai-msg user';
+  userDiv.innerHTML='<div class="ai-avatar" style="background:rgba(124,158,255,.15)">JD</div><div class="ai-bubble">'+msg+'</div>';
+  wrap.appendChild(userDiv);inp.value='';
+  setTimeout(()=>{
+    const botDiv=document.createElement('div');botDiv.className='ai-msg';
+    botDiv.innerHTML='<div class="ai-avatar" style="background:rgba(0,212,170,.15)">🤖</div><div class="ai-bubble">Great question! Based on your current progress in React and Python, I can help explain that. Keep exploring — you\'re doing great! 🚀</div>';
+    wrap.appendChild(botDiv);
+    wrap.scrollTop=wrap.scrollHeight;
+  },700);
+}
+</script>
